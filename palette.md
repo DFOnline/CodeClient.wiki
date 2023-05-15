@@ -1,4 +1,4 @@
-**THIS FEATURE REQUIRES YOU TO ADD THE [ACTIONDUMP](ACTIONDUMP)**
+**THIS FEATURE REQUIRES YOU TO ADD THE [ACTIONDUMP](actiondump)**
 
 # Code Palette
 The menu for game developers, it allows quick access to all the tabs listed around it.  
