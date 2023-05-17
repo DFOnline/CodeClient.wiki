@@ -20,3 +20,8 @@ People making technical projects related to, but outside of DF.
 Allows external editors/compilers to insert code into the plot.  
 It can (when given authentication), clear the plot and place templates.  
 [Documentation](api)
+
+### CCDBUG
+How to interface with *C*ode*C*lient*D*e*BUG*.  
+Right now it works with the action bar to be unobtrusive.  
+[CCDBUG](ccdbug)
