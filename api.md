@@ -33,7 +33,7 @@ Data will be the base64 gzip template data.
 **THIS IS NOT IMPLEMENTED**
 
 # Example Transaction
-This ignores hummanmessages
+This ignores humanmessages
 ```
 ** CONNECT TO ws://localhost:31375
 ** Ask player to /auth and wait
