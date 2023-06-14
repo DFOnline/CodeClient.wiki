@@ -7,7 +7,8 @@ Every response is in json having this pattern:
 ```ts
 {"status":"auth","message":humanmessage} |
 {"status":"error","error":action,"message":humanmessage} |
-{"status":"action","action":action,"progress":"start"|"finish"|"active","message":humanmessage}
+{"status":"action","action":action,"progress":"start"|"finish"|"active","message":humanmessage} |
+{"status":"action","action":action,"progress":"finish","message",humanmessage,"data":data}
 ```
 All variables are strings.  
 Every error or action has a related action name, which is the same for error, infos and calling.  
@@ -27,6 +28,13 @@ Send `place <templatedata>` replacing `<templatedata>` with gzip base64 template
 You will get an `active` progress report, the humanmessage will have the the template index.  
 ### Code
 Send `place`. **TODO: Start progress report** sends a `finish` progress report.
+## Size
+Gets the plot size.  
+Sends a `start` and `finish` report, the finish tag having the plot size in it.  
+This will move physically move the player across the whole plot.  
+```
+{"status":"action","action":"size","progress":"finish","data":"BASIC"|"LARGE"|"MASSIVE"}
+```
 ## Swap
 Swaps a code line, sending `swap <type> <action> <data>`, type being what's seen on the top line of the sign, and action the second.  
 Data will be the base64 gzip template data.  
