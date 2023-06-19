@@ -1,0 +1,70 @@
+# Commands
+
+## /fixcc
+**If something goes bad, run this**  
+Arguably the most important, this puts the mod into a state where it shouldn't interfere or break stuff.  
+It:
+- Aborts the current action.
+- Removes the tracked plot location.
+- Disconnects the [api](api)
+- Unloads the [actiondump](actiondump) (so it can be reloaded)
+- Unloads the config (will be reloaded when needed)
+
+## /abort
+If an action goes stray, like something moving you in spawn, run this.  
+This will also clear the overlay, such as if the [CCDBUG](ccdbug) overlay doesn't clear or the remove the [getactiondump](#getactiondump) overlay.
+
+## /getspawn
+Only works in dev. This is an action and can be cancelled by [/abort](#abort), if it breaks into something like spawn. It's generally too fast to abort.  
+This moves you to the plot origin, where the code starts, on that corner between the code and build spaces.  
+So, it moves you to the plot location 0, 50, 0.
+
+## /getsize
+Only works in dev. This is an action and can be cancelled by [/abort](#abort), however it's generally too fast to abort.  
+This gets and loads the plot size, it will leave you at the far corner of the plot, between the build and code space at the top of the world.  
+
+## /codeforme
+**Will destroy your codespace!** Only works in dev. This uses actions and can be cancelled by [/abort](#abort). The clear procedure is generally to fast to abort.  
+This will clear your plot code **(there is no verification, it will just happen)**  
+It will then fill your codespace with the templates in your inventory. This can be [aborted](#abort).
+
+## /clearplot
+Removed. This was an action and could be cancelled with [/abort](#abort). It was generally too fast to abort.  
+This would just clear your codespace, as seen in [/codeforme](#codeforme).
+
+## /placetemplate
+Removed. This was an action and could be cancelled with [/abort](#abort).  
+This would place all templates in your inventory into the plot, like seen in [/codeforme](#codeforme).
+
+## /worldplot
+`/worldplot [basic|large|massive]`.  
+Sets the saved plot size, if you don't provide a parameter the size will be unloaded.  
+This can automatically be done in dev mode with [/getsize](getsize).
+
+## /getactiondump
+Gets the [actiondump](actiondump). This must be run on a development mode or similar, primarily **beta**.  
+This is because helpbot has an outdated actiondump, and doesn't have colors.  
+
+`/getactiondump [ampersand|section]`  
+If you do not parameter, the result will not have color codes.  
+If you use `ampersand`, there will be color codes, using `&`.  
+If you use `section`, there will be color codes, using `§`. This is the format used by the mod.  
+
+__This will run for a bit, and stop any other connections. Just wait for it to complete.__  
+It will be saved to `<minecraft directory>/codeclient/actiondump.json`
+
+It is a wrapper for `/dumpactioninfo`, which sends the actiondump into chat.  
+This will remove it from chat, remove other packets, and save it to a file.  
+It's technically an action, but cancelling it will not cancel the `/dumpactioninfo`, so it will flood your chat and logs. 
+
+## /auth
+Authorizes any app connected to the [api (technical page)](api).  
+Use this if you are using an app to place code in your plot, are asked in the app and have got a message in game.  
+**Authorized apps can destroy and place code**.  
+
+There are also options:
+`/auth [remove|disconnect]`  
+No options will authorize an app as above.  
+`remove` will unauthorize the app, and it can be reauthorized.  
+`disconnect` will disconnect the app. It will say it's not implemented despite working. Only one thing can be connected, ignoring authorization. This will disconnect them, so anything can connect again.  
+Both options will stop an app taking control, if they start an action like placing code you will need to abort it afterwards.
