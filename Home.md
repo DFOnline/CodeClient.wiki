@@ -13,6 +13,9 @@ Details on how NoClip actually works.
 ### Settings
 How the configuration of the mod works, what they actually do.  
 [Settings](config)
+### Commands
+The commands in the mod, especially the ones which try and safe you when the mod breaks.  
+[Commands](commands)
 
 ## Developers
 People making technical projects related to, but outside of DF.
