@@ -14,7 +14,7 @@ Details on how NoClip actually works.
 How the configuration of the mod works, what they actually do.  
 [Settings](config)
 ### Commands
-The commands in the mod, especially the ones which try and safe you when the mod breaks.  
+The commands in the mod, especially the ones which try and save you if the mod breaks.  
 [Commands](commands)
 
 ## Developers
