@@ -1,63 +1,45 @@
 # CodeClient API
 The CodeClient API allows you to connect to the game and change the code of the plot.  
 It is space argument based and is found on `ws://localhost:31375`  
-When you connect you are not allowed to do anything, the player in game needs to run `auth`, they will be told this.  
+When you connect you are not allowed to do anything, the player in game needs to run `/auth`, they will be told this.  
 
-Every response is in json having this pattern:
-```ts
-{"status":"auth","message":humanmessage} |
-{"status":"error","error":action,"message":humanmessage} |
-{"status":"action","action":action,"progress":"start"|"finish"|"active","message":humanmessage} |
-{"status":"action","action":action,"progress":"finish","message",humanmessage,"data":data}
-```
-All variables are strings.  
-Every error or action has a related action name, which is the same for error, infos and calling.  
+When you are authorized you will receive a message containing `auth`  
+Once you are authorized, there are many commands you can do  
+You can send them without waiting, they will be completed.  
+## Commands
+### `clear`
+Clears the codespace
+### `spawn`
+Moves the player to codespace spawn
+### `size`
+Responds with the plot size. Wait for a response, any of  
+> `BASIC`, `LARGE`, `MASSIVE`
+### `place`
+Initials placing code into the codespace.
+#### template
+After sending `place`, send `place <template>` replacing `<template>` with a template gzip+base64 data.  
+Send this for each template you wish to place.  
+#### `go`
+Send `place go` when you are ready.
+### `swap`
+**UNIMPLEMENTED**
 
-# Arguments
-## Clear
-`clear` clears the codespace, sending progress reports on `start` and `finish`.
-## Spawn
-`spawn` moves the player to the plot origin, sending progress reports on `start` and `finish`.
-## Place
-Places code into the plot, starting from plot origin **TODO: Allow custom start position**  
-You have to send a sequence of packets
-### Start
-Send `place`, you will get a `start` progress report.
-### Add
-Send `place <templatedata>` replacing `<templatedata>` with gzip base64 template data.  
-You will get an `active` progress report, the humanmessage will have the the template index.  
-### Code
-Send `place`. **TODO: Start progress report** sends a `finish` progress report.
-## Size
-Gets the plot size.  
-Sends a `start` and `finish` report, the finish tag having the plot size in it.  
-This will move physically move the player across the whole plot.  
+## Example
+An example of a transaction would be.  
+`INC` is from the game to your app  
+`OUT` is from the app to your game
 ```
-{"status":"action","action":"size","progress":"finish","data":"BASIC"|"LARGE"|"MASSIVE"}
-```
-## Swap
-Swaps a code line, sending `swap <type> <action> <data>`, type being what's seen on the top line of the sign, and action the second.  
-Data will be the base64 gzip template data.  
-**THIS IS NOT IMPLEMENTED**
-
-# Example Transaction
-This ignores humanmessages
-```
-** CONNECT TO ws://localhost:31375
-** Ask player to /auth and wait
-RECI {"status":"auth"}
-SEND clear
-RECI {"status":"action","action":"clear","progress":"start"}
-RECI {"status":"action","action":"clear","progress":"finish"}
-SEND spawn
-RECI {"status":"action","action":"spawn","progress":"start"}
-RECI {"status":"action","action":"spawn","progress":"finish"}
-SEND place
-RECI {"status":"action","action":"place","progress":"start"}
-SEND place H4sIAAAAAAAAAy3MQQqAMAxE0btk7Ql6FXGhddBgTbFGQaR3d0RXYT6P3DKkHJddQnuLjhK+Lc1/g+CEOXdfJioix/ryrrJF12xEczbsni46J4SzbQcpg9qJ4nh/q8WCUYcEqV19ANub6Ot8AAAA
-RECI {"status":"action","action":"place","progress":"active"}
-SEND place H4sIAAAAAAAAAy3blahblahblahdQnuLjhK+Lc1/g+CEOXdfJioix/ryrrJF12xEczbsni46J4SzbQcpg9qJ4nh/q8WCUYcEqV19ANub6Ot8AAAA
-RECI {"status":"action","action":"place","progress":"active"}
-SEND place
-RECI {"status":"action","action":"place","progress":"finish"}
-```
+--- CONNECT TO ws://localhost:31375 ---
+OUT impatient
+INC noauth
+---         PLAYER RUNS /auth       ---
+INC auth
+OUT clear
+OUT size
+INC BASIC
+OUT place
+OUT place H4sIAAAAAAAAAy3MQQqAMAxE0btk7Ql6FXGhddBgTbFGQaR3d0RXYT6P3DKkHJddQnuLjhK+Lc1/g+CEOXdfJioix/ryrrJF12xEczbsni46J4SzbQcpg9qJ4nh/q8WCUYcEqV19ANub6Ot8AAAA
+OUT place H4sIAAAAAAAAAy3MQQqAMAxE0btk7Ql6FXGhddBgTbFGQaR3d0RXYT6P3DKkHJddQnuLjhK+Lc1/g+CEOXdfJioix/ryrrJF12xEczbsni46J4SzbQcpg9qJ4nh/q8WCUYcEqV19ANub6Ot8AAAA
+OUT place go
+INC place done
+---              CLOSE              ---
