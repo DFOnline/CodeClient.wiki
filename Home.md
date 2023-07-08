@@ -10,6 +10,9 @@ Quickly get any actions, value or more. Learn the intricate keys and how to use 
 ### NoClip
 Details on how NoClip actually works.  
 [NoClip](noclip)
+### Build Phaser
+Press `V` to ignore walls.  
+[Phaser](phaser)
 ### Settings
 How the configuration of the mod works, what they actually do.  
 [Settings](config)
