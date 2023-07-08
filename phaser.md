@@ -6,6 +6,7 @@ You don't actually move, so you cant interact with blocks far away from you.
 This is intended to get you into places, not be enabled all the time.  
 
 Avoid moving too fast or spamming the button, it may break the phaser.  
+It does not work in the dev space, use [NoClip](noclip) for that.
 
 ## Internal
 This works by simulating spectator mode and not sending your movement.  
