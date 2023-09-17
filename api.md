@@ -25,7 +25,7 @@ Send `place go` when you are ready.
 **UNIMPLEMENTED**
 ### `inv`
 Dumps the inventory.  
-The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_format), an example would be:
+The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_format), an example response would be:
 ```
 [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
 ```
@@ -36,7 +36,7 @@ Items need a count higher than 0.
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
 An example would be  
 ```
-[{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
+setinv [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
 ```
 
 ### `give`
@@ -46,7 +46,7 @@ Items need a count higher than 0.
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
 An example would be  
 ```
-{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}
+give {Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}
 ```
 Note the lack of `[]`.
 
