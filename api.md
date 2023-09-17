@@ -23,6 +23,33 @@ Send this for each template you wish to place.
 Send `place go` when you are ready.
 ### `swap`
 **UNIMPLEMENTED**
+### `inv`
+Dumps the inventory.  
+The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_format), an example would be:
+```
+[{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
+```
+### `setinv`
+Sets the inventory, including emptying slots, **if in creative mode**.  
+Exact same format as gotten from [inv](#inv).  
+Items need a count higher than 0.  
+There is no response, unless you are not in creative, which you will get `not creative mode`.  
+An example would be  
+```
+[{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
+```
+
+### `give`
+Gives an item, **if in creative mode**.  
+Format of a single item in [inv](#inv). See [this page](https://minecraft.fandom.com/wiki/Player.dat_format#Item_structure).  
+Items need a count higher than 0.  
+There is no response, unless you are not in creative, which you will get `not creative mode`.  
+An example would be  
+```
+{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}
+```
+Note the lack of `[]`.
+
 
 ## Example
 An example of a transaction would be.  
