@@ -14,7 +14,15 @@ It:
 If an action goes stray, like something moving you in spawn, run this.  
 This will also clear the overlay, such as if the [CCDBUG](ccdbug) overlay doesn't clear or the remove the [getactiondump](#getactiondump) overlay.
 
-## /getspawn
+## /back
+Only works in dev/build.  
+If the player gets teleported (including and persisting through play mode), they can run this to try and move the player back.  
+This is an action and can be cancelled by [/abort](#abort), however it's generally too fast to abort.  
+
+Internally, if the player gets teleported, their old location is saved into the stored plot instance.  
+To move the player, the mod will teleport the player in 50 block jumps, unless in dev mode into the build area where a location item is used to teleport.  
+
+## /getspawn (deprecated)
 Only works in dev. This is an action and can be cancelled by [/abort](#abort), if it breaks into something like spawn. It's generally too fast to abort.  
 This moves you to the plot origin, where the code starts, on that corner between the code and build spaces.  
 So, it moves you to the plot location 0, 50, 0.
@@ -23,23 +31,24 @@ So, it moves you to the plot location 0, 50, 0.
 Only works in dev. This is an action and can be cancelled by [/abort](#abort), however it's generally too fast to abort.  
 This gets and loads the plot size, it will leave you at the far corner of the plot, between the build and code space at the top of the world.  
 
-## /codeforme
+## /codeforme (disabled)
 **Will destroy your codespace!** Only works in dev. This uses actions and can be cancelled by [/abort](#abort). The clear procedure is generally to fast to abort.  
 This will clear your plot code **(there is no verification, it will just happen)**  
 It will then fill your codespace with the templates in your inventory. This can be [aborted](#abort).
 
-## /clearplot
-Removed. This was an action and could be cancelled with [/abort](#abort). It was generally too fast to abort.  
+## /clearplot (disabled)
+This was an action and could be cancelled with [/abort](#abort). It was generally too fast to abort.  
 This would just clear your codespace, as seen in [/codeforme](#codeforme).
 
-## /placetemplate
+## /placetemplate (disabled)
 Removed. This was an action and could be cancelled with [/abort](#abort).  
 This would place all templates in your inventory into the plot, like seen in [/codeforme](#codeforme).
 
 ## /worldplot
 `/worldplot [basic|large|massive]`.  
 Sets the saved plot size, if you don't provide a parameter the size will be unloaded.  
-This can automatically be done in dev mode with [/getsize](getsize).
+This can automatically be done in dev mode with [/getsize](getsize).  
+It is a misnomer, for a removed feature which used this command to hide the area around the plot.
 
 ## /getactiondump
 Gets the [actiondump](actiondump). This must be run on a development mode or similar, primarily **beta**.  
