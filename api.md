@@ -57,8 +57,6 @@ An example of a transaction would be.
 `OUT` is from the app to your game
 ```
 --- CONNECT TO ws://localhost:31375 ---
-OUT impatient
-INC noauth
 ---         PLAYER RUNS /auth       ---
 INC auth
 OUT clear
