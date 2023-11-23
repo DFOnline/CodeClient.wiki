@@ -4,6 +4,9 @@ Information on the complexities of CodeClient, how it works and how to use it mo
 
 ## Users
 Users playing DiamondFire with this, using it in dev mode.
+### Useful tidbits
+A quick rundown of everything
+[useful](Useful things)
 ### Code Palette
 Quickly get any actions, value or more. Learn the intricate keys and how to use it fastest.  
 [Manual](palette)
