@@ -22,6 +22,28 @@ This is an action and can be cancelled by [/abort](#abort), however it's general
 Internally, if the player gets teleported, their old location is saved into the stored plot instance.  
 To move the player, the mod will teleport the player in 50 block jumps, unless in dev mode into the build area where a location item is used to teleport.  
 
+## Templates
+CodeClient can store many templates as files, at `<minecraft>/codeclient/templates/`
+
+### /save
+When holding a template, saves it at the given path.
+
+### /load
+Gives given path as a template.
+
+### /swap
+Loads a folder or template, breaks templates which have their name and replaces them.  
+Requires confirmation.
+
+### /delete
+Deletes the saved template or folder at given path.
+
+### /placetemplates
+Places template from given path, or if you don't give it one it will use your inventory.
+
+## /confirmcc
+Confirms a command which needs confirmation.
+
 ## /getspawn (deprecated)
 Only works in dev. This is an action and can be cancelled by [/abort](#abort), if it breaks into something like spawn. It's generally too fast to abort.  
 This moves you to the plot origin, where the code starts, on that corner between the code and build spaces.  
@@ -39,10 +61,6 @@ It will then fill your codespace with the templates in your inventory. This can 
 ## /clearplot (disabled)
 This was an action and could be cancelled with [/abort](#abort). It was generally too fast to abort.  
 This would just clear your codespace, as seen in [/codeforme](#codeforme).
-
-## /placetemplate (disabled)
-Removed. This was an action and could be cancelled with [/abort](#abort).  
-This would place all templates in your inventory into the plot, like seen in [/codeforme](#codeforme).
 
 ## /worldplot
 `/worldplot [basic|large|massive]`.  
