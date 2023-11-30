@@ -4,7 +4,7 @@ A good place to go through to find features is the config menu, which needs [Mod
 
 However, other features are harder to find, so they will be put here:  
 - The related [DFOnline Discord](https://discord.gg/NqU6XnyVPA).
-- In dev mode, you can hold <kbd>V</kdb> to noclip through the build area. This can be changed in regular Minecraft options.  
+- In dev mode, you can hold <kbd>V</kbd> to noclip through the build area. This can be changed in regular Minecraft controls menu.  
 - Holding <kbd>F3</kbd>+<kbd>F4</kbd> on a plot shows you a switcher which allows you to quickly change mode.  
 - Holding <kbd>F3</kbd>+<kbd>F4</kbd> in dev or build allows you to change flyspeed. This uses the DiamondFire command, it will not bypass the rank.  
 - In dev mode, you can press <kbd>Y</kbd> for a custom menu, however, it will need [setup](https://github.com/DFOnline/CodeClient/wiki/actiondump). 
