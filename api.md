@@ -17,10 +17,10 @@ Responds with the plot size. Wait for a response, any of
 ### `place`
 Initials placing code into the codespace.  
 At any time, including the first initizer you can send either `swap` or compact`.  
-#### compact
+#### `compact`
 Makes the placer place templates one after another with no space.  
 Cannot be used with `swap`.  
-#### swap
+#### `swap`
 Makes the placer to swap any preexisting templates, and place any ones which don't exist.  
 Cannot be used with `compact`.   
 Do not use swap after compact, if a template gets longer it could get cut off.  
@@ -57,6 +57,11 @@ give {Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:
 ```
 Note the lack of `[]`.
 
+### `mode`
+Without any parameters, sends you the players mode: `spawn` | `play` | `build` | `code`  
+#### mode
+Send any mode which would work in the `/mode` command, so `play`, `build`, `code` and `dev`.  
+Right now it doesn't send any confirmation, instead you could wait and resend `mode`.
 
 ## Example
 An example of a transaction would be.  
@@ -66,6 +71,7 @@ An example of a transaction would be.
 --- CONNECT TO ws://localhost:31375 ---
 ---         PLAYER RUNS /auth       ---
 INC auth
+OUT mode code
 OUT clear
 OUT size
 INC BASIC
