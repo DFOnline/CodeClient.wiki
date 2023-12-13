@@ -15,14 +15,21 @@ Moves the player to codespace spawn
 Responds with the plot size. Wait for a response, any of  
 > `BASIC`, `LARGE`, `MASSIVE`
 ### `place`
-Initials placing code into the codespace.
+Initials placing code into the codespace.  
+At any time, including the first initizer you can send either `swap` or compact`.  
+#### compact
+Makes the placer place templates one after another with no space.  
+Cannot be used with `swap`.  
+#### swap
+Makes the placer to swap any preexisting templates, and place any ones which don't exist.  
+Cannot be used with `compact`.   
+Do not use swap after compact, if a template gets longer it could get cut off.  
+The most ideal use for this is a final "compilation", or you just don't have space (in which case you shouldn't be using swap).
 #### template
 After sending `place`, send `place <template>` replacing `<template>` with a template gzip+base64 data.  
 Send this for each template you wish to place.  
 #### `go`
 Send `place go` when you are ready.
-### `swap`
-**UNIMPLEMENTED**
 ### `inv`
 Dumps the inventory.  
 The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_format), an example response would be:
