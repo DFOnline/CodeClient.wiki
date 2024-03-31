@@ -14,6 +14,9 @@ Moves the player to codespace spawn
 ### `size`
 Responds with the plot size. Wait for a response, any of  
 > `BASIC`, `LARGE`, `MASSIVE`
+### `scan`
+Gets all the templates in the plot
+Responds with newline separated base64+gzip data.
 ### `place`
 Initials placing code into the codespace.  
 At any time, including the first initizer you can send either `swap` or compact`.  
