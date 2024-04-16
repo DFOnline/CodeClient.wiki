@@ -1,85 +1,21 @@
-Every time you update CCDBUG you will send groups of "packets" in action bars.  
-These packets are in groups to make messages.
-Packets have space splitted arguments.
-
-Making your own debugger can allow more specific control on what is sent, and how text is formatted.  
 # CCDBUG
-The first argument will be `ccdbug`, otherwise nothing will happen.
+CCDBUG is an in world and in HUD information display.  
+You can create your own custom functions to manage what is displayed.  
 
-An example transaction for a single message would look like
+Using it is quite simple, all the messages are transmitted via the actionbar.  
+The infomation is encoded in different minimessage tags, the first one being color `#00ccdb`
+## text
+To set the HUD display, you send in the actionbar:
 ```
-ccdbug hello 1200 300
-ccdbug var set i
-ccdbug var type Dead
-ccdbug var set timer
-ccdbug var type Number
-ccdbug var value 100
-ccdbug var set a position
-ccdbug var type Location
-ccdbug var set value [15, 60, 40, 0, 0]
-ccdbug bye
+<#00ccdb>text</#00ccdb><red>Line 1</red><blue>Line 2</blue>
 ```
-## Hello
-With the second argument as `hello`
-This your message, and CCDBUG if it isn't started.  
-You can (optional) also send the plots world X and Z coords, from the corner between the start of code and build.  
-For example: `ccdbug hello`, `ccdbug hello -200 50`
-## Bye
-Completes a group message and will flush the display. **[UNIMPLEMENTED]**  
-## Variable
-With the second argument as `var` you can update the variable display.  
-`ccdbug var` independently will not do anything.  
-Examples sequences are
+So every component after the text component is a line, each usage overwrites everything which was in the display.
+## location
+To set all the in world text displays:
 ```
-ccdbug var set timer
-ccdbug var type Number
-ccdbug var value 100
+<#00ccdb>location</#00ccdb><i><red>[x, y, z, P, Y]</red><blue>text to display</blue></i>
 ```
-```
-ccdbug var set foo bar
-ccdbug var type Dead
-```
-### Set
-Starts setting a variable with the name as all the remaining parameters.  
-For example: with a variable named `foo bar` you would send `ccdbug var set foo bar`  
-### Type
-**After running Set** you set the type, which you can set the value, apart from Dead which means the variable is empty.
-These are the types:
-- Dead
-- Number
-- Text
-- Location
-- Item
-- List
-- Potion Effect
-- Sound
-- Particle
-- Vector
-- Dictionary
-Dead will finish the variable so it cannot be set a value or be changed.  
-For example: `ccdbug type Potion Effect`, `ccdbug type Dead`
-### Value
-Apart from the Dead type you can set a string literal for a value.  
-They could be anything, but it's recommended to have a nice string conversion of the value.  
-Locations will display in the world, sending 3 or 5 numbers split by anything.  
-For example: `ccdbug value 5`, for a location `ccdbug value [10.5, 11, 12.52, 13.6, 0]`, another location `ccdbug value 10 12 14`  
-This will complete the variable, so it cannot be changed.
-
-# Commands
-**[UNIMPLEMENTED]**  
-CCDBUG has slash commands, which will send plot commands, all starting with `@ccdbug`
-## Start
-Requests a ccdbug messages be sent and for debugging to be active.  
-The client will send `@ccdbug start`.
-## Stop
-Requests ccdbug messages to be stopped and debugging to be deactivated.  
-The client will send `@ccdbug stop`.
-## Variable
-Requests ccdbug watch information on a specific variable.  
-The client will send `@ccdbug var <name>` replacing `<name>` with the name of the variable. Can contain spaces.
-## Remove
-Requests ccdbug stops watching information on a specific variable.  
-The client will send `@ccdbug remove <name>` replacing `<name>` with the name of the variable. Can contain spaces.
-## Clear
-Requests ccdbug stops watching information on all variables.  
-The client will send `@ccdbubg clear`.
+So every component after the location component is an in world text.  
+It doesn't matter what component you use.  
+Each of these have two components inside them, the location, which is very syntax agnostic so using %var on a location will work. Again, it doesn't matter what component you use.  
+The text is in the second component, which doesn't support color because I the class I'm using doesn't support color.
