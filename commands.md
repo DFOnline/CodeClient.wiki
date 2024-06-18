@@ -95,3 +95,14 @@ No options will authorize an app as above.
 `remove` will unauthorize the app, and it can be reauthorized.  
 `disconnect` will disconnect the app. It will say it's not implemented despite working. Only one thing can be connected, ignoring authorization. This will disconnect them, so anything can connect again.  
 Both options will stop an app taking control, if they start an action like placing code you will need to abort it afterwards.
+
+## /search
+`/search <name>`  
+Searches the codespace for functions, processes and events with the name given.  
+Clicking on the response will teleport you to it.  
+**This name may be subject to change later.**
+
+## /jump
+`/jump <player|entity|func|proc> <name>`  
+Teleports you to the player event, entity event, function or process with given name.  
+**Aliases: goto**
