@@ -1,4 +1,3 @@
-# CCDBUG
 CCDBUG is an in world and in HUD information display.  
 You can create your own custom functions to manage what is displayed.  
 
