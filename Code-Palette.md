@@ -1,6 +1,5 @@
 **THIS FEATURE REQUIRES YOU TO ADD THE [ACTIONDUMP](actiondump)**
 
-# Code Palette
 The menu for game developers, it allows quick access to all the tabs listed around it.  
 **Open it with the `Y` key** (by default)  
 You will go straight into this menu. The top half has all the codeblock types, and the search all tabs.  
