@@ -1,4 +1,3 @@
-# CodeClient API
 The CodeClient API allows you to connect to the game and change the code of the plot.  
 It is space argument based and is found on `ws://localhost:31375`  
 When you connect you are not allowed to do anything, the player in game needs to run `/auth`, they will be told this.  
