@@ -1,4 +1,3 @@
-# Useful things
 There are many small things which CodeClient can do, but they aren't immediately obvious.  
 A good place to go through to find features is the config menu, which needs [ModMenu](https://modrinth.com/mod/modmenu) to access, you can go through it and see the features you would like.
 
