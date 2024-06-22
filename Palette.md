@@ -1,6 +1,6 @@
 **THIS FEATURE REQUIRES YOU TO ADD THE [ACTIONDUMP](actiondump)**
 
-The **Code Palette* is a menu for game developers that allows quick access to all the tabs listed around it.  
+The **Code Palette** is a menu for game developers that allows quick access to all the tabs listed around it.  
 **Open it with the `Y` key** (by default)  
 You will go straight into this menu. The top half has all the codeblock types, and the search all tabs.  
 The bottom half has values, general items and your inventory (the default creative inventory works better)  
