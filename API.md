@@ -37,16 +37,18 @@ Here are all the commands that exist, keep in mind you do need to have the assoc
 
 ## Commands
 ### `scopes`
-Without any arguments, returns the currently approved [scopes](#scope-list) separated by a space.
-With arguments, you can provide a list of scopes to request separated by a space, the player will be sent a confirmation message.
+Without any parameters, returns the currently approved [scopes](#scope-list) separated by a space.
+#### `scopes`
+Provide a list of scopes to request separated by a space, the player will be sent a confirmation message.
 You will receive `auth` when the player does accept the scopes.
+
 ### `clear`
 Clears the codespace
 ### `spawn`
 Moves the player to codespace spawn
 ### `size`
 Responds with the plot size. Wait for a response, any of  
-> `BASIC`, `LARGE`, `MASSIVE`
+> `BASIC`, `LARGE`, `MASSIVE`, `MEGA`
 ### `scan`
 Gets all the templates in the plot  
 Responds with newline separated gzip+base64 data.
@@ -79,7 +81,7 @@ Items need a count higher than 0.
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
 An example would be  
 ```
-setinv [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
+setinv [{Count:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
 ```
 
 ### `give`
@@ -94,9 +96,10 @@ give {Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:
 Note the lack of `[]`.
 
 ### `mode`
-Without any parameters, sends you the players mode: `spawn` | `play` | `build` | `code`  
+Without any parameters, sends you the player's mode, any of:
+> `spawn`, `play`, `build`, `code`
 #### mode
-Send any mode which would work in the `/mode` command, so `play`, `build`, `code` and `dev`.  
+Provide any mode which would work in the `/mode` command, so `play`, `build`, `code`, and `dev`.  
 Right now it doesn't send any confirmation, instead you could wait and resend `mode`.
 
 ## Example
@@ -105,7 +108,7 @@ An example of a transaction would be.
 `OUT` is from the app to your game
 ```
 --- CONNECT TO ws://localhost:31375 ---
-OUT give {Count:1b,Slot:0b,id:"minecraft:stone"}
+OUT give {Count:1b,id:"minecraft:stone"}
 OUT scopes movement read_plot write_code
 ---         PLAYER RUNS /auth       ---
 INC auth
