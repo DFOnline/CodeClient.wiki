@@ -111,6 +111,7 @@ OUT scopes movement read_plot write_code
 INC auth
 OUT mode code
 OUT clear
+INC unauthed
 OUT size
 INC BASIC
 OUT place
