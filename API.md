@@ -105,6 +105,7 @@ An example of a transaction would be.
 `OUT` is from the app to your game
 ```
 --- CONNECT TO ws://localhost:31375 ---
+OUT give {Count:1b,Slot:0b,id:"minecraft:stone"}
 OUT scopes movement read_plot write_code
 ---         PLAYER RUNS /auth       ---
 INC auth
