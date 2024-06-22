@@ -1,6 +1,20 @@
-The CodeClient API allows you to connect to the game and change the code of the plot.  
+The **CodeClient API** allows you to connect to the game and do things like giving items, placing templates, changing modes, and much more.  
 It is space argument based and is found on `ws://localhost:31375`  
-When you connect you are not allowed to do anything, the player in game needs to run `/auth`, they will be told this.  
+When you connect you are only exposed to the [default scopes](#scopes).
+
+## Scopes
+The API operates on a scope-based system for permissions.
+By default, every application that connects has access to the `default` scope (more information later).
+You can request the user for more scopes ("permissions") by sending the `scopes <scopes>` command.
+
+## Scope list:
+`default`:
+* [`give`](#give)
+`inventory`:
+* [`inv`](#inv), [`setinv`](#setinv)
+`inventory`:
+* [`inv`](#inv), [`setinv`](#setinv)
+
 
 When you are authorized you will receive a message containing `auth`  
 Once you are authorized, there are many commands you can do  
