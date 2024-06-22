@@ -1,5 +1,3 @@
-# Commands
-
 ## /fixcc
 **If something goes bad, run this**  
 Arguably the most important, this puts the mod into a state where it shouldn't interfere or break stuff.  
