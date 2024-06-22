@@ -1,4 +1,3 @@
-# Phaser
 When in dev mode, hold `V` to ignore build space collision.  
 You can change it in Minecraft controls.  
 
