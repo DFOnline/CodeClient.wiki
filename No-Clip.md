@@ -1,4 +1,3 @@
-# No Clip
 The noclip enables in dev space, and allows you to phase through codeblocks, and stand anywhere on code layers.  
 This greatly affects code navigation, such as allowing you to easily fly speed up through code without hitting anything.
 ![image](https://user-images.githubusercontent.com/81434111/235368263-4238d689-9c82-4757-b03d-e14dc797c5fb.png)
