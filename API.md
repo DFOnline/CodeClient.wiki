@@ -1,25 +1,45 @@
 The **CodeClient API** allows you to connect to the game and do things like giving items, placing templates, changing modes, and much more.  
 It is space argument based and is found on `ws://localhost:31375`  
-When you connect you are only exposed to the [default scopes](#scopes).
+When you connect you are only exposed to the [default scopes](#auth-scopes).
 
-## Scopes
+## Auth Scopes
 The API operates on a scope-based system for permissions.
+Scopes unlocks more commands for you to run, if you try to access a command that requires an auth scope that you do not have access to, you will get sent `unauthed`. Each scope has its own **danger level** specified [below](#scope-list)
+
 By default, every application that connects has access to the `default` scope (more information later).
 You can request the user for more scopes ("permissions") by sending the `scopes <scopes>` command.
+When requesting scopes the player will be sent a message for approving the requested scopes using `/auth`, you will get sent `auth` when the player does so.
+
+**Note:** For security reasons, requesting scopes again overrides the accepted scopes instead of stacking.
 
 ## Scope list:
-`default`:
-* [`give`](#give)
-`inventory`:
-* [`inv`](#inv), [`setinv`](#setinv)
-`inventory`:
+`default`: (`default`)
+* [`give`](#give), [`scopes`](#scopes)
+
+`inventory`: (`safe`)
 * [`inv`](#inv), [`setinv`](#setinv)
 
+`movement`: (`caution`)
+* [`spawn`](#spawn), [`mode`](#mode)
 
-When you are authorized you will receive a message containing `auth`  
-Once you are authorized, there are many commands you can do  
-You can send them without waiting, they will be completed.  
+`read_plot`: (`caution`)
+* [`size`](#size), [`scan`](#scan)
+
+`write_code`: (`risky`)
+* [`place`](#place)
+
+`clear_plot`: (`dangerous`)
+* [`clear`](#clear)
+
+Here are all the commands that exist, keep in mind you do need to have the associated scope with each command to be able to run it.
+
+**Note:** You don't need to wait between sending commands, they are added to a queue and are completed eventually.
+
 ## Commands
+### `scopes`
+Without any arguments, returns the currently approved [scopes](#scope-list) separated by a space.
+With arguments, you can provide a list of scopes to request separated by a space, the player will be sent a confirmation message.
+You will receive `auth` when the player does accept the scopes.
 ### `clear`
 Clears the codespace
 ### `spawn`
@@ -32,7 +52,7 @@ Gets all the templates in the plot
 Responds with newline separated gzip+base64 data.
 ### `place`
 Initials placing code into the codespace.  
-At any time, including the first initizer you can send either `swap` or compact`.  
+At any time, including the first initizer you can send either `swap` or `compact`.  
 #### `compact`
 Makes the placer place templates one after another with no space.  
 Cannot be used with `swap`.  
@@ -53,7 +73,7 @@ The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_for
 [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
 ```
 ### `setinv`
-Sets the inventory, including emptying slots, **if in creative mode**.  
+**If in creative mode**, sets the inventory, including emptying slots.  
 Exact same format as gotten from [inv](#inv).  
 Items need a count higher than 0.  
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
@@ -63,7 +83,7 @@ setinv [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Na
 ```
 
 ### `give`
-Gives an item, **if in creative mode**.  
+Gives an item **if in creative mode**.  
 Format of a single item in [inv](#inv). See [this page](https://minecraft.fandom.com/wiki/Player.dat_format#Item_structure).  
 Items need a count higher than 0.  
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
