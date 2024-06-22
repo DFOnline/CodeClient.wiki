@@ -12,7 +12,7 @@ When requesting scopes the player will be sent a message for approving the reque
 
 **Note:** For security reasons, requesting scopes again overrides the accepted scopes instead of stacking.
 
-## Scope list:
+## Scope list
 `default`: (`default`)
 * [`give`](#give), [`scopes`](#scopes)
 
