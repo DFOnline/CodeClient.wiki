@@ -11,7 +11,7 @@ Search how to do it in your launcher
 2. Type `%AppData%` and press enter
 ### _Everybody_
 3. Find codeclient folder
-4. Save the actiondump from https://dfonline.dev/public/dbc.json or find it from someone else
+4. Save the actiondump by running `?actiondump` in the discord, or download it from https://dfonline.dev/public/dbc.json, or somewhere else.
 5. Rename to `actiondump.json` and try using something like the [palette](/palette "Y key")
 
 If you are on node beta, you can run `/getactiondump section` and it will all be done.
