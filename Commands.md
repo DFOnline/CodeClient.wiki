@@ -83,19 +83,22 @@ This will remove it from chat, remove other packets, and save it to a file.
 It's technically an action, but cancelling it will not cancel the `/dumpactioninfo`, so it will flood your chat and logs. 
 
 ## /auth
-Authorizes any app connected to the [api (technical page)](api).  
-Use this if you are using an app to place code in your plot, are asked in the app and have got a message in game.  
-**Authorized apps can destroy and place code**.  
+Authorizes an app connected to the [api (technical page)](api) with the permissions it requested.  
+Use this if you are using an app to complete more advanced tasks, are asked in the app and have got a message in game.  
+**Note which permissions you are granting the apps!**
 
 There are also options:
 `/auth [remove|disconnect]`  
 No options will authorize an app as above.  
-`remove` will unauthorize the app, and it can be reauthorized.  
-`disconnect` will disconnect the app. It will say it's not implemented despite working. Only one thing can be connected, ignoring authorization. This will disconnect them, so anything can connect again.  
-Both options will stop an app taking control, if they start an action like placing code you will need to abort it afterwards.
+`remove` will remove any extra permissions the app has, reverting to the [default](api#scope-list) ones, and it can be reauthorized.  
+`disconnect` will disconnect the app. Only one app can be connected at a time, so this can be used to disconnect it so another app can connect.  
+If an app starts an action like placing code you will need to abort it afterwards.
 
 ## /search
-`/search <name>`  
+`/search <name>`
+
+**Command is called `/ccsearch` if recode is enabled!**
+
 Searches the codespace for functions, processes and events with the name given.  
 Clicking on the response will teleport you to it.  
 **This name may be subject to change later.**
@@ -103,4 +106,4 @@ Clicking on the response will teleport you to it.
 ## /jump
 `/jump <player|entity|func|proc> <name>`  
 Teleports you to the player event, entity event, function or process with given name.  
-**Aliases: goto**
+**Aliases: /goto**
