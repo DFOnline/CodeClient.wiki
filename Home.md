@@ -26,11 +26,10 @@ The commands in the mod, especially the ones which try and save you if the mod b
 ## Developers
 People making technical projects related to, but outside of DF.
 ### API
-Allows external editors/compilers to insert code into the plot.  
-It can (when given authentication), clear the plot and place templates.  
+Allows external applications to interact with your game in different ways such as giving items, (when given explicit permission) placing templates, clearing the plot, switching modes, and more.
 [Documentation](api)
 
 ### CCDBUG
-How to interface with *C*ode*C*lient*D*e*BUG*.  
+How to interface with **C**ode**C**lient**D**e**BUG**.  
 Right now it works with the action bar to be unobtrusive.  
 [CCDBUG](ccdbug)
