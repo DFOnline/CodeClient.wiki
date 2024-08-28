@@ -2,6 +2,9 @@ The **CodeClient API** allows you to connect to the game and do things like givi
 It is space argument based and is found on `ws://localhost:31375`  
 When you connect you are only exposed to the [default scopes](#auth-scopes).
 
+> [!Note]
+> You must have the **CodeClient API** setting enabled (_disabled_ by default) for applications to connect to your game!
+
 ## Auth Scopes
 The API operates on a scope-based system for permissions.
 Scopes unlocks more commands for you to run, if you try to access a command that requires an auth scope that you do not have access to, you will get sent `unauthed`. Each scope has its own **danger level** specified [below](#scope-list)
