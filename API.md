@@ -48,7 +48,7 @@ You will receive `auth` when the player does accept the scopes.
 ### `token`
 Without any parameters, returns a token that is authenticated with the currently approved [scopes](#scope-list).
 #### `token`
-Provide a token to authenticate with, if it's invalid you'll get `invalid token`, if it's valid you will be sent `auth` and the scopes affiliated with the token will be applied. Tokens are not persistent, as in they clear when the player restarts the game. You should store the tokens you receive from CodeClient to keep your scopes between re-launches of your application.
+Provide a token to authenticate with, if it's invalid you'll get `invalid token`, if it's valid you will be sent `auth` and the scopes affiliated with the token will be applied. Tokens are not persistent, as in they clear when the player restarts the game. You should store the token you receive from CodeClient to keep your scopes between re-launches of your application.
 
 ### `clear`
 Clears the codespace
