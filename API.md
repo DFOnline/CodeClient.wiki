@@ -13,6 +13,8 @@ By default, every application that connects has access to the `default` scope (m
 You can request the user for more scopes ("permissions") by sending the `scopes <scopes>` command.
 When requesting scopes the player will be sent a message for approving the requested scopes using `/auth`, you will get sent `auth` when the player does so.
 
+Applications may request a token from CodeClient to feed back to CodeClient when they are restarted to preserve scopes the application was approved for.
+
 **Note:** For security reasons, requesting scopes again overrides the accepted scopes instead of stacking.
 
 ## Scope list
