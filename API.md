@@ -17,7 +17,7 @@ When requesting scopes the player will be sent a message for approving the reque
 
 ## Scope list
 `default`: (`default`)
-* [`give`](#give), [`scopes`](#scopes)
+* [`give`](#give), [`scopes`](#scopes), [`token`](#token)
 
 `inventory`: (`safe`)
 * [`inv`](#inv), [`setinv`](#setinv)
@@ -44,6 +44,11 @@ Without any parameters, returns the currently approved [scopes](#scope-list) sep
 #### `scopes`
 Provide a list of scopes to request separated by a space, the player will be sent a confirmation message.
 You will receive `auth` when the player does accept the scopes.
+
+### `token`
+Without any parameters, returns a token that is authenticated with the currently approved [scopes](#scope-list).
+#### `token`
+Provide a token to authenticate with, if it's invalid you'll get `invalid token`, if it's valid you will be sent `auth` and the scopes affiliated with the token will be applied. Tokens are not persistent, as in they clear when the player restarts the game. You should store the tokens you receive from CodeClient to keep your scopes between re-launches of your application.
 
 ### `clear`
 Clears the codespace
