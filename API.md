@@ -80,7 +80,7 @@ Send this for each template you wish to place.
 Send `place go` when you are ready.
 ### `inv`
 Dumps the inventory.  
-The response is raw [SNBT](https://minecraft.fandom.com/wiki/NBT_format#SNBT_format), an example response would be:
+The response is raw [SNBT](https://minecraft.wiki/w/NBT_format#SNBT_format), an example response would be:
 ```
 [{Count:1b,Slot:0b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}},{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}]
 ```
@@ -96,7 +96,7 @@ setinv [{Count:1b,Slot:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Na
 
 ### `give`
 Gives an item **if in creative mode**.  
-Format of a single item in [inv](#inv). See [this page](https://minecraft.fandom.com/wiki/Player.dat_format#Item_structure).  
+Format of a single item in [inv](#inv). See [this page](https://minecraft.wiki/w/Data_component_format#Item_format).  
 Items need a count higher than 0.  
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
 An example would be  
