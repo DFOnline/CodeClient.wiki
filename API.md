@@ -101,7 +101,7 @@ Items need a count higher than 0.
 There is no response, unless you are not in creative, which you will get `not creative mode`.  
 An example would be  
 ```
-give {Count:1b,id:"minecraft:diamond_sword",tag:{Damage:0,display:{Name:'{"italic":false,"extra":[{"text":"Item"}],"text":""}'}}}
+give {count:1,id:"minecraft:diamond_sword",components:{"minecraft:custom_name":"{\"text\":\"Item\",\"italic\":false}"}}
 ```
 Note the lack of `[]`.
 
